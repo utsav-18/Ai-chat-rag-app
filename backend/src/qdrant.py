@@ -16,6 +16,14 @@ client = QdrantClient(
     api_key=qdrant_api_key
 )
 
+vector_store = Qdrant(
+    client=client,
+    collection_name=collection_name,
+    embeddings=OpenAIEmbeddings(
+        api_key=config("OPEN_AI_KEY")
+    )
+)
+
 text_splitter = RecursiveCharacterTextSplitter(
     chunk_size=1000,
     chunk_overlap=20.
