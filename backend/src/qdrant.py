@@ -42,4 +42,11 @@ def upload_website_to_collection(url:str):
     docs = loader.load_and_split(text_splitter)
     for doc in docs:
         doc.metadeta = {"source_url":url}
+    
+    vector_store.add_documents(docs)
+    print(f"Successfully uploaded {len(docs)} documents to collection {collection_name}")
+
+create_collection(collection_name)
+upload_website_to_collection("https://www.google.com")
+
 
