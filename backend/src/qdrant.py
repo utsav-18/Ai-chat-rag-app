@@ -47,6 +47,6 @@ def upload_website_to_collection(url:str):
     print(f"Successfully uploaded {len(docs)} documents to collection {collection_name}")
 
 create_collection(collection_name)
-upload_website_to_collection("https://www.google.com")
+upload_website_to_collection("https://hamel.dev/blog/posts/evals/")
 
 
